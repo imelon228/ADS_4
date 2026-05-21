@@ -74,22 +74,24 @@ public class Experiment {
 
         // Step 2: add a chain to ensure graph is connected
         for (int i = 0; i < vertexCount - 1; i++) {
-            g.addEdge(i, i + 1);
+            g.addEdge(i, i + 1, (i % 9) + 1);
         }
 
         // Step 3: add extra edges using a deterministic pattern
         int added = vertexCount - 1; // already added from chain
         int step = 2;
         int from = 0;
+        int i = 0;
         while (added < edgeCount) {
             int to = (from + step) % vertexCount;
             if (from != to) {
-                g.addEdge(from, to);
+                g.addEdge(from, to, (i % 9) + 1);
                 added++;
             }
             from = (from + 1) % vertexCount;
             if (from == 0) step++;
             if (step >= vertexCount) break;
+            i++;
         }
 
         return g;

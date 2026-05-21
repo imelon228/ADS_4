@@ -3,7 +3,8 @@ import java.util.*;
 public class Graph {
 
     // Adjacency list: maps each vertex ID to its list of neighbors
-    private Map<Integer, List<Vertex>> adjacencyList;
+    //private Map<Integer, List<Vertex>> adjacencyList;
+    private Map<Integer, List<Edge>> adjacencyList;   // ← List<Edge> not List<Vertex>
 
     // Stores all vertices in the graph by their ID
     private Map<Integer, Vertex> vertices;
@@ -23,7 +24,7 @@ public class Graph {
     }
 
 
-    public void addEdge(int from, int to) {
+    public void addEdge(int from, int to, int weight) {
         // Safety check: both vertices must exist
         if (!vertices.containsKey(from) || !vertices.containsKey(to)) {
             System.out.println("Error: vertex " + from + " or " + to + " does not exist.");
@@ -31,8 +32,10 @@ public class Graph {
         }
 
         // Get the destination vertex object and add it to the source's neighbor list
+        Vertex source      = vertices.get(from);
         Vertex destination = vertices.get(to);
-        adjacencyList.get(from).add(destination);
+        Edge edge = new Edge(source, destination, weight); // ← create Edge object
+        adjacencyList.get(from).add(edge);
     }
 
 
@@ -43,7 +46,7 @@ public class Graph {
         Collections.sort(sortedKeys);
 
         for (int id : sortedKeys) {
-            List<Vertex> neighbors = adjacencyList.get(id);
+            List<Edge> neighbors = adjacencyList.get(id);
             System.out.print("V" + id + " -> ");
             if (neighbors.isEmpty()) {
                 System.out.print("[none]");
@@ -82,7 +85,8 @@ public class Graph {
             System.out.print(current + " ");
 
             // Step 3: visit all unvisited neighbors
-            for (Vertex neighbor : adjacencyList.get(current.getId())) {
+            for (Edge edge : adjacencyList.get(current.getId())) {
+                Vertex neighbor = edge.getDestination();
                 if (!visited.contains(neighbor.getId())) {
                     visited.add(neighbor.getId());   // Mark as visited before adding to queue
                     queue.add(neighbor);              // Add to end of queue (explore later)
@@ -114,7 +118,8 @@ public class Graph {
         System.out.print(vertices.get(currentId) + " ");
 
         // Recursively visit each unvisited neighbor (go deeper)
-        for (Vertex neighbor : adjacencyList.get(currentId)) {
+        for (Edge edge : adjacencyList.get(currentId)) {
+            Vertex neighbor = edge.getDestination();
             if (!visited.contains(neighbor.getId())) {
                 dfsHelper(neighbor.getId(), visited); // Recurse deeper
             }
@@ -130,14 +135,82 @@ public class Graph {
 
     public int getEdgeCount() {
         int count = 0;
-        for (List<Vertex> neighbors : adjacencyList.values()) {
+        for (List<Edge> neighbors : adjacencyList.values()) {
             count += neighbors.size();
         }
         return count;
     }
 
 
-    public Map<Integer, List<Vertex>> getAdjacencyList() {
+
+    public void dijkstra(int start) {
+        int n = vertices.size();
+
+        int[] dist    = new int[n];      // shortest distance from start to each vertex
+        boolean[] visited = new boolean[n]; // whether vertex has been finalized
+        int[] prev    = new int[n];      // previous vertex in shortest path (for path printing)
+
+        // Step 1: initialize all distances to infinity
+        for (int i = 0; i < n; i++) {
+            dist[i]    = Integer.MAX_VALUE;  // infinity
+            visited[i] = false;
+            prev[i]    = -1;                 // no previous vertex yet
+        }
+        dist[start] = 0;  // distance from start to itself = 0
+
+        // Step 2: repeat for every vertex
+        for (int i = 0; i < n; i++) {
+
+            // Step 2a: find unvisited vertex with the smallest distance
+            int u = -1;
+            for (int v = 0; v < n; v++) {
+                if (!visited[v] && (u == -1 || dist[v] < dist[u])) {
+                    u = v;
+                }
+            }
+
+            if (dist[u] == Integer.MAX_VALUE) break; // remaining vertices unreachable
+
+            // Step 2b: mark as visited (finalized)
+            visited[u] = true;
+
+            // Step 2c: update neighbors
+            for (Edge edge : adjacencyList.get(u)) {
+                int neighbor = edge.getDestination().getId();
+                int newDist  = dist[u] + edge.getWeight();
+
+                if (newDist < dist[neighbor]) {       // found a shorter path!
+                    dist[neighbor] = newDist;
+                    prev[neighbor] = u;               // remember how we got here
+                }
+            }
+        }
+
+        // Step 3: print results
+        System.out.println("=== Dijkstra from V" + start + " ===");
+        for (int i = 0; i < n; i++) {
+            if (dist[i] == Integer.MAX_VALUE) {
+                System.out.println("V" + start + " -> V" + i + " : unreachable");
+            } else {
+                System.out.print("V" + start + " -> V" + i
+                        + " : distance = " + dist[i] + "  |  path: ");
+                printPath(prev, i);
+                System.out.println();
+            }
+        }
+    }
+
+    private void printPath(int[] prev, int v) {
+        if (prev[v] == -1) {
+            System.out.print("V" + v);
+            return;
+        }
+        printPath(prev, prev[v]);
+        System.out.print(" -> V" + v);
+    }
+
+
+    public Map<Integer, List<Edge>> getAdjacencyList() {
         return adjacencyList;
     }
 }

@@ -10,18 +10,21 @@ public class Main {
         }
 
         // Add edges (directed)
-        smallGraph.addEdge(0, 1);
-        smallGraph.addEdge(0, 2);
-        smallGraph.addEdge(1, 3);
-        smallGraph.addEdge(1, 4);
-        smallGraph.addEdge(2, 5);
-        smallGraph.addEdge(2, 6);
-        smallGraph.addEdge(3, 7);
-        smallGraph.addEdge(4, 7);
-        smallGraph.addEdge(5, 8);
-        smallGraph.addEdge(6, 9);
-        smallGraph.addEdge(7, 9);
-        smallGraph.addEdge(8, 9);
+        smallGraph.addEdge(0, 1, 4);
+        smallGraph.addEdge(0, 2, 2);
+        smallGraph.addEdge(1, 3, 3);
+        smallGraph.addEdge(1, 4,1);
+        smallGraph.addEdge(2, 5,6);
+        smallGraph.addEdge(2, 6,3);
+        smallGraph.addEdge(3, 7,2);
+        smallGraph.addEdge(4, 7,3);
+        smallGraph.addEdge(5, 8,4);
+        smallGraph.addEdge(6, 9,6);
+        smallGraph.addEdge(7, 9,5);
+        smallGraph.addEdge(8, 9,1);
+
+        System.out.println("\n--- Dijkstra Shortest Paths (Small Graph) ---");
+        smallGraph.dijkstra(0);
 
         // Print the adjacency list so we can see the structure
         smallGraph.printGraph();
@@ -41,13 +44,13 @@ public class Main {
 
         // Create a connected graph with ~50 edges
         for (int i = 0; i < 29; i++) {
-            mediumGraph.addEdge(i, i + 1);       // chain
+            mediumGraph.addEdge(i, i + 1, (i % 9) + 1);       // chain
         }
         for (int i = 0; i < 28; i += 2) {
-            mediumGraph.addEdge(i, i + 2);        // skip-one edges
+            mediumGraph.addEdge(i, i + 2, (i % 9) + 1);        // skip-one edges
         }
         for (int i = 0; i < 25; i += 3) {
-            mediumGraph.addEdge(i, i + 3);        // skip-two edges
+            mediumGraph.addEdge(i, i + 3, (i % 9) + 1);        // skip-two edges
         }
 
         System.out.println("Vertices: " + mediumGraph.getVertexCount()
@@ -68,16 +71,16 @@ public class Main {
 
         // Chain + skip edges to get ~250 edges
         for (int i = 0; i < 99; i++) {
-            largeGraph.addEdge(i, i + 1);
+            largeGraph.addEdge(i, i + 1, (i % 9) + 1);
         }
         for (int i = 0; i < 98; i += 2) {
-            largeGraph.addEdge(i, i + 2);
+            largeGraph.addEdge(i, i + 2, (i % 9) + 1);
         }
         for (int i = 0; i < 97; i += 3) {
-            largeGraph.addEdge(i, i + 3);
+            largeGraph.addEdge(i, i + 3, (i % 9) + 1);
         }
         for (int i = 0; i < 96; i += 4) {
-            largeGraph.addEdge(i, i + 4);
+            largeGraph.addEdge(i, i + 4, (i % 9) + 1);
         }
 
         System.out.println("Vertices: " + largeGraph.getVertexCount()
@@ -94,6 +97,8 @@ public class Main {
         largeGraph.dfs(0);
         long dfsEnd = System.nanoTime();
 
+
+
         System.out.println("BFS time: " + (bfsEnd - bfsStart) + " ns");
         System.out.println("DFS time: " + (dfsEnd - dfsStart) + " ns");
         System.out.println();
@@ -102,6 +107,25 @@ public class Main {
         Experiment experiment = new Experiment();
         experiment.runMultipleTests();
         experiment.printResults();
+
+
+        System.out.println("Small graph dijkstra algotithm");
+        long smalldijkstraStart = System.nanoTime();
+        smallGraph.dijkstra(0);
+        long smalldijkstraEnd = System.nanoTime();
+        System.out.println("Dijkstra time: " + (smalldijkstraEnd - smalldijkstraStart) + " ns");
+
+        System.out.println("Medium graph dijkstra algorithm");
+        long mediumdijkstraStart = System.nanoTime();
+        mediumGraph.dijkstra(0);
+        long mediumdijkstraEnd = System.nanoTime();
+        System.out.println("Dijkstra time: " + (mediumdijkstraEnd - mediumdijkstraStart) + " ns");
+
+        System.out.println("Large graph dijkstra algorithm");
+        long largedijkstraStart = System.nanoTime();
+        largeGraph.dijkstra(0);
+        long largedijkstraEnd = System.nanoTime();
+        System.out.println("Dijkstra time: " + (largedijkstraEnd - largedijkstraStart) + " ns");
     }
 
 }

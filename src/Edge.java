@@ -1,13 +1,17 @@
 public class Edge {
+    private Vertex source;
+    private Vertex destination;
+    private int weight;          // ← ADD THIS
 
-    private Vertex source;       // The starting vertex of the edge
-    private Vertex destination;  // The ending vertex of the edge
-
-    public Edge(Vertex source, Vertex destination) {
+    public Edge(Vertex source, Vertex destination, int weight) {  // ← ADD weight param
         this.source = source;
         this.destination = destination;
+        this.weight = weight;    // ← ADD THIS
     }
 
+    public int getWeight() {     // ← ADD THIS getter
+        return weight;
+    }
 
     public Vertex getSource() {
         return source;
@@ -21,7 +25,6 @@ public class Edge {
 
     @Override
     public String toString() {
-        return source + " -> " + destination;
+        return source + " -> " + destination + " (w=" + weight + ")"; // update
     }
 }
-
