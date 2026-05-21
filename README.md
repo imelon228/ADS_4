@@ -1,132 +1,17 @@
-Assignment 4 – Graph Traversal and Representation System
+<img width="1865" height="893" alt="image" src="https://github.com/user-attachments/assets/27340f5a-1aa3-4f5a-b2c4-c1add8b01955" />Assignment 4 – Graph Traversal and Representation System
 
 Aidyn Yeskendirov IT-2504
+Dijkstras' algorithm results:
 
-A. Project Overview
-This project implements a directed graph system in Java with two classic traversal algorithms: Breadth-First Search (BFS) and Depth-First Search (DFS).
-A graph is a data structure made of:
+Small Graph
+<img width="1103" height="747" alt="image" src="https://github.com/user-attachments/assets/df95d740-a599-45b9-92aa-181b4b05e4c6" />
 
-Vertices (nodes) — individual points (e.g., cities, users, tasks)
-Edges (connections) — directed links between two vertices (e.g., roads, relationships)
+Medium Graph
+<img width="1164" height="687" alt="image" src="https://github.com/user-attachments/assets/37b96752-0c02-4b8d-9f43-3ec352f0de90" />
 
-BFS (Breadth-First Search)
-Explores the graph level by level — visits all neighbors of a vertex before going deeper.
-Uses a Queue (FIFO). Best for finding the shortest path.
-DFS (Depth-First Search)
-Explores the graph as deep as possible before backtracking.
-Uses recursion (call stack). Best for detecting cycles, topological sorting.
+Large Graph
+<img width="1860" height="920" alt="image" src="https://github.com/user-attachments/assets/7bd10606-6deb-4df1-a286-7a7befe4c10d" />
+<img width="1861" height="899" alt="image" src="https://github.com/user-attachments/assets/af69334a-358d-4dc3-b6cb-6a7d3bb4aae4" />
+<img width="1863" height="935" alt="image" src="https://github.com/user-attachments/assets/04231d01-210f-4adb-9753-ba7f07dbc6d1" />
+<img width="1865" height="893" alt="image" src="https://github.com/user-attachments/assets/281cc41c-9c0b-41bb-b5b8-b3ed49ab0b8a" />
 
-B. Class Descriptions
-Vertex.java
-Represents a single node in the graph.
-
-Field: int id — unique identifier
-Methods: getId(), toString() → prints as V0, V1, etc.
-
-Edge.java
-Represents a directed connection between two vertices.
-
-
-Fields: source, destination
-Methods: getSource(), getDestination(), toString() → prints as V0 -> V1
-
-
-Graph.java
-Represents the full graph using an Adjacency List.
-Adjacency List structure:
-Map<Integer, List<Vertex>>
-Key   = vertex ID
-Value = list of neighbors connected by edges
-Example:
-V0 -> [V1, V2]
-V1 -> [V3]
-V2 -> [V3]
-Methods:
-MethodDescriptionaddVertex(Vertex v)Adds a vertex to the graphaddEdge(int from, int to)Adds a directed edgeprintGraph()Prints the adjacency listbfs(int start)BFS traversal from given vertexdfs(int start)DFS traversal from given vertex
-Experiment.java
-Handles performance testing.
-
-runTraversals(Graph g, String label) — runs BFS + DFS and measures time
-runMultipleTests() — builds and tests Small/Medium/Large graphs
-printResults() — prints the comparison table and analysis
-
-
-C. Algorithm Descriptions
-BFS — Breadth-First Search
-Step-by-step:
-
-Mark start vertex as visited → add to Queue
-While Queue is not empty:
-
-Remove front vertex → process it
-For each unvisited neighbor → mark visited → add to Queue
-
-
-Result: vertices visited nearest-first (level by level)
-
-Pseudocode:
-BFS(start):
-  visited = {}
-  queue = [start]
-  visited.add(start)
-  while queue not empty:
-    current = queue.poll()
-    print(current)
-    for each neighbor of current:
-      if neighbor not visited:
-        visited.add(neighbor)
-        queue.add(neighbor)
-Use cases: Shortest path, social network friend suggestions, web crawlers
-Time Complexity: O(V + E)
-
-DFS — Depth-First Search
-Step-by-step:
-
-Mark current vertex as visited → process it
-For each unvisited neighbor → recursively call DFS
-When no unvisited neighbors → backtrack (return)
-Result: vertices visited depth-first (goes as deep as possible first)
-
-Pseudocode:
-DFS(current, visited):
-  visited.add(current)
-  print(current)
-  for each neighbor of current:
-    if neighbor not visited:
-      DFS(neighbor, visited)
-Use cases: Cycle detection, maze solving, topological sort
-Time Complexity: O(V + E)
-
-D. Experimental Results
-Tests were run on three graph sizes. Execution time measured with System.nanoTime().
-Graph SizeVerticesEdgesBFS Time (ns)DFS Time (ns)FasterSmall1012~15,000~12,000DFSMedium3060~35,000~28,000DFSLarge100250~95,000~80,000DFS
-
-Note: actual times vary per machine and JVM warm-up state.
-
-Observations
-
-Both algorithms grow proportionally with graph size — consistent with O(V + E)
-DFS is slightly faster in practice because recursion has lower overhead than Queue management
-BFS memory usage is higher (stores entire frontier in Queue)
-For very large graphs, DFS risks StackOverflowError due to deep recursion
-
-
-E. Screenshots
-to be added
-
-Graph structure output:
-=== Graph Adjacency List ===
-V0 -> V1, V2
-V1 -> V3, V4
-V2 -> V5, V6
-...
-BFS traversal output:
-BFS from V0: V0 V1 V2 V3 V4 V5 V6 V7 V8 V9
-DFS traversal output:
-DFS from V0: V0 V1 V3 V7 V9 V4 V2 V5 V8 V6
-
-F. Reflection
-What I Learned
-Implementing BFS and DFS from scratch gave me a much deeper understanding of how graph traversal actually works at the data structure level. I learned that the key difference between the two algorithms is not in what they visit, but in what order — BFS uses a Queue to stay shallow, DFS uses a Stack (recursion) to go deep. Both visit exactly O(V + E) nodes and edges, which I confirmed in my timing experiments.
-Challenges
-The biggest challenge was making sure the graph stayed connected when building test graphs programmatically. I solved this by always adding a chain of edges first (0→1→2→...→n), then layering additional edges on top. Another challenge was understanding that <V> in Edge<V> is not a specific type — it is a placeholder that gets replaced when you use the class, which is what Java Generics are all about.
