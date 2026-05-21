@@ -1,4 +1,4 @@
-<img width="1865" height="893" alt="image" src="https://github.com/user-attachments/assets/27340f5a-1aa3-4f5a-b2c4-c1add8b01955" />Assignment 4 – Graph Traversal and Representation System
+Assignment 4 – Graph Traversal and Representation System
 
 Aidyn Yeskendirov IT-2504
 Dijkstras' algorithm results:
